@@ -6,6 +6,19 @@ Spicetify UI + a local Python service that sets a **Tuya / Wipro / Smart Life** 
 
 **Repo:** [github.com/not-An-human/tuya-album-lights](https://github.com/not-An-human/tuya-album-lights)
 
+## Quick install (Linux)
+
+Installs the Spicetify extension, sidebar app, and local Python bridge (`systemd` user service / autostart). Requires [Spicetify](https://spicetify.app/), `git`, `python3`, and [`playerctl`](https://github.com/altdesktop/playerctl):
+
+```bash
+rm -rf /tmp/tuya-album-lights \
+  && git clone --depth 1 https://github.com/not-An-human/tuya-album-lights.git /tmp/tuya-album-lights \
+  && python3 /tmp/tuya-album-lights/install.py \
+  && rm -rf /tmp/tuya-album-lights
+```
+
+Then restart Spotify and paste your Tuya keys in the popup (or **Tuya Lights** in the left sidebar).
+
 ## How it works
 
 ```
@@ -105,7 +118,7 @@ The bulb must support RGB (`colour` / `colour_data_v2`), not white-only.
 | QR / data centre error | App **Region** must match the cloud project |
 | Linux: no colour changes | Install `playerctl`; keep desktop Spotify playing |
 
-Marketplace → **Installed** only lists extensions installed from Marketplace. This project is tagged `spicetify-extensions` so it can show up there after GitHub indexes it.
+This project is listed under Spicetify Marketplace → **Apps** (`spicetify-apps`). Because it requires the local Python bridge and sidebar app, install it with the script above rather than Marketplace's one-click extension installer.
 
 ## License
 
